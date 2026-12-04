@@ -1,16 +1,16 @@
 -- ==========================================
 -- 0. REMOÇÃO DE TABELAS EXISTENTES (CASO NECESSÁRIO)
 -- ==========================================
-DROP TABLE IF EXISTS pagamento CASCADE;
-DROP TABLE IF EXISTS compra_produto CASCADE;
-DROP TABLE IF EXISTS compra CASCADE;
-DROP TABLE IF EXISTS carrinho CASCADE;
-DROP TABLE IF EXISTS estoque CASCADE;
-DROP TABLE IF EXISTS produto CASCADE;
-DROP TABLE IF EXISTS endereco CASCADE;
-DROP TABLE IF EXISTS fornecedor CASCADE;
-DROP TABLE IF EXISTS categoria CASCADE;
-DROP TABLE IF EXISTS cliente CASCADE;
+--DROP TABLE IF EXISTS pagamento CASCADE;
+--DROP TABLE IF EXISTS compra_produto CASCADE;
+--DROP TABLE IF EXISTS compra CASCADE;
+--DROP TABLE IF EXISTS carrinho CASCADE;
+--DROP TABLE IF EXISTS estoque CASCADE;
+--DROP TABLE IF EXISTS produto CASCADE;
+--DROP TABLE IF EXISTS endereco CASCADE;
+--DROP TABLE IF EXISTS fornecedor CASCADE;
+--DROP TABLE IF EXISTS categoria CASCADE;
+--DROP TABLE IF EXISTS cliente CASCADE;
 
 -- ==========================================
 -- 1. TABELA: cliente
@@ -300,14 +300,16 @@ SELECT * FROM fornecedor;
 -- 4. Testar tabela endereco
 SELECT * FROM endereco;
 
--- 5. Testar tabela produto
-SELECT * FROM produto;
 
 -- 6. Testar tabela estoque
 SELECT * FROM estoque;
 
 -- 7. Testar tabela carrinho
 SELECT * FROM carrinho;
+
+
+-- 5. Testar tabela produto
+SELECT * FROM produto;
 
 -- 8. Testar tabela compra
 SELECT * FROM compra;
@@ -318,28 +320,51 @@ SELECT * FROM compra_produto;
 -- 10. Testar tabela pagamento
 SELECT * FROM pagamento;
 
+-- 1, 9, 10
+
+--1
+
+
+   
+SELECT f.nome, f.cnpj
+FROM fornecedor AS f
+ORDER BY f.nome ASC
+limit 4;
+
+
+
+
+
+
+
+
+--10
 
 --10
 SELECT  
-n.nome AS nome,
 
-FROM  
-produto p,        
+SELECT
+    p.nome,
+    p.marca,
+    p.preco,
+    c.nome AS categoria
+FROM produto AS p
+INNER JOIN categoria AS c
+    ON c.id_categoria = p.fk_categoria
+WHERE p.marca = 'Corsair'
+ORDER BY p.preco;
 
-INNER JOIN 
-        
+--2
+
+SELECT 
+    p.nome,
+    p.marca,
+    p.preco
+
+--minimo valor 1000
+
+from produto p
+limit 2;
 
 
-where marca = 'Corsair'
-order BY preco 
 
-        c.cate AS fk_categoria; 
-
-
-
- --1
-
- select 
-           nome,
- from 
-        fornecedor 
