@@ -364,7 +364,7 @@ SELECT
 --minimo valor 1000
 
 from produto p
-limit 2;
+where p.preco > 1000;
 
 
 
