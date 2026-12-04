@@ -320,7 +320,7 @@ SELECT * FROM compra_produto;
 -- 10. Testar tabela pagamento
 SELECT * FROM pagamento;
 
--- 1, 9, 10
+-- 1, 2, 10
 
 --1
 
@@ -338,7 +338,7 @@ limit 4;
 
 
 
---10
+
 
 --10
 SELECT  
